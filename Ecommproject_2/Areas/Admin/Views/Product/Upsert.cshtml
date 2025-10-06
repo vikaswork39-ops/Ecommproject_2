@@ -1,0 +1,115 @@
+﻿@model Ecommproject_2.Models.ViewModels.ProductVM
+@{
+    ViewData["Title"] = "Upsert";
+    var title = Model.Product.id != 0 ? "Edit Product" : "New Product";
+}
+
+<h2 class="text-primary border-bottom">@title</h2>
+<div class="row">
+    <div class="col-4">
+        <form method="post"enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly"class="text-danger"></div>
+            @if (Model.Product.id != 0)
+            {
+                <input type="hidden"asp-for="@Model.Product.id" />
+            }
+            <div class="form-group">
+                <label asp-for="Product.title"></label>
+                <input asp-for="Product.title"class="form-control" />
+                <span asp-validation-for="Product.title"class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Product.author"></label>
+                <input asp-for="Product.author" class="form-control" />
+                <span asp-validation-for="Product.author" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Product.description"></label>
+                <textarea asp-for="Product.description"class="form-control"></textarea>
+                <span asp-validation-for="Product.description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Product.isbn"></label>
+                <input asp-for="Product.isbn" class="form-control" />
+                <span asp-validation-for="Product.isbn" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Product.listprice"></label>
+                <input asp-for="Product.listprice" class="form-control" />
+                <span asp-validation-for="Product.listprice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Product.price"></label>
+                <input asp-for="Product.price" class="form-control" />
+                <span asp-validation-for="Product.price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Product.price50"></label>
+                <input asp-for="Product.price50" class="form-control" />
+                <span asp-validation-for="Product.price50" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Product.price100"></label>
+                <input asp-for="Product.price100" class="form-control" />
+                <span asp-validation-for="Product.price100" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Product.imageurl"></label>
+                <input type="file"name="files"id="imageid"class="form-control" />
+                <span asp-validation-for="Product.title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Product.Categoryid"></label>
+                <select asp-for="Product.Categoryid"asp-items="@Model.CategoryList"class="form-control">
+                    <option value="">Select Category</option>
+                </select>
+                <span asp-validation-for="Product.title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Product.CoverTypeid"></label>
+                <select asp-for="Product.CoverTypeid"asp-items="@Model.CoverTypeList"class="form-control">
+                    <option value="">Select CoverType</option>
+                </select>
+                <span asp-validation-for="Product.title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                @if(Model.Product.id!=0)
+                {
+                    <partial name="Editandbacktolist" />
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col">
+                            <button type="submit"class="btn btn-info form-control"onclick="return valData()">Save</button>
+                        </div>
+                        <div class="col">
+                            <a asp-action="Index"class="btn btn-success form-control">Back to List</a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+        </form>
+    </div>
+    <div class="col-8">
+        @if(Model.Product.imageurl!=null)
+        {
+            <img src="@Model.Product.imageurl" />
+        }
+    </div>
+</div>
+
+@section scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}
+<script>
+    function valData()
+    {
+        if(document.getElementById("imageid").Value==""){
+            swal("Error","Please Select Product Image!!","error");
+        }
+    }
+</script>
+
